@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="dino_green">#FF2E7D32</color>
+    <color name="dino_green_light">#FF4CAF50</color>
+    <color name="dino_brown">#FF5D4037</color>
+    <color name="dino_amber">#FFF9A825</color>
+    <color name="dino_sand">#FFFFF8E1</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>
