@@ -107,7 +107,8 @@ fun QuizScreen(
                     ) + fadeOut())
                 },
                 label = "question_transition"
-            ) { _ ->
+            ) { animatedIndex ->
+                val animatedQuestion = state.questions.getOrNull(animatedIndex) ?: return@AnimatedContent
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(20.dp),
@@ -124,7 +125,7 @@ fun QuizScreen(
                     ) {
                         // Emoji del dinosaurio
                         Text(
-                            text = question.imageEmoji,
+                            text = animatedQuestion.imageEmoji,
                             fontSize = 48.sp,
                             textAlign = TextAlign.Center
                         )
@@ -133,7 +134,7 @@ fun QuizScreen(
 
                         // Texto de la pregunta
                         Text(
-                            text = question.text,
+                            text = animatedQuestion.text,
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,

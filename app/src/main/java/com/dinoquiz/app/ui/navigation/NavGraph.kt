@@ -6,6 +6,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -78,11 +79,14 @@ fun DinoQuizNavGraph(
         }
 
         composable(Routes.QUIZ) {
-            if (uiState.isQuizFinished) {
-                navController.navigate(Routes.RESULT) {
-                    popUpTo(Routes.QUIZ) { inclusive = true }
+            LaunchedEffect(uiState.isQuizFinished) {
+                if (uiState.isQuizFinished) {
+                    navController.navigate(Routes.RESULT) {
+                        popUpTo(Routes.QUIZ) { inclusive = true }
+                    }
                 }
-            } else {
+            }
+            if (!uiState.isQuizFinished) {
                 QuizScreen(
                     state = uiState,
                     onAnswerSelected = { viewModel.selectAnswer(it) },
